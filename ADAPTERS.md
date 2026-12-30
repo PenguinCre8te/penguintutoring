@@ -1,0 +1,5 @@
+# Adapter boundaries
+
+`server/src/adapters/interfaces.ts` defines `DocumentStore`, `BlobStore`, and `RoomCoordinator`. The default SQLite adapter stores complete documents and room records as JSON, and the disk adapter stores SHA-256-addressed WebP, PNG, or JPEG bytes. Browsers prefer WebP but may fall back to PNG when they cannot encode it. The current room coordinator uses WebSocket connections in a Node process and saves durable session state via the document store.
+
+`cloudflare/src/index.ts` provides a separate Workers implementation using a SQLite-backed Durable Object, hibernating WebSockets, and content-addressed, chunked SQLite blobs. It stores its signing key in the object's private persistent storage. The current single-object implementation is intended for small deployments; splitting room coordination into per-room objects and replacing the blob storage with R2 would improve scalability. The Node adapters and Cloudflare implementation share types and image-format detection but are separate implementations, so changes to application behavior should be applied and tested in both.

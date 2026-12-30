@@ -1,0 +1,10 @@
+export type Point = { x: number; y: number; pressure: number };
+export type Stroke = { id: string; authorId: string; color: string; width: number; points: Point[] };
+export type ImageElement = { id: string; asset: string; x: number; y: number; width: number; height: number; locked: boolean };
+export type Page = { id: string; title: string; images: ImageElement[]; strokes: Stroke[] };
+export type Whiteboard = { id: string; title: string; ownerId: string; pages: Page[]; createdAt: string; updatedAt: string };
+export type SessionState = { id: string; ownerId: string; whiteboardId: string; activePageId: string; title?: string; scheduledAt?: string };
+export type Snapshot = { type: 'snapshot'; session: SessionState; board: Whiteboard; authorId: string; role: 'teacher' | 'student' };
+export type Ephemeral = { type: 'cursor' | 'laser' | 'live'; pageId: string; point?: Point; stroke?: Stroke };
+export type ClientMessage = Ephemeral | { type: 'stroke'; pageId: string; stroke: Stroke } | { type: 'erase'; pageId: string; strokeId: string } | { type: 'undo'; pageId: string } | { type: 'page'; pageId: string } | { type: 'board'; board: Whiteboard; activePageId: string } | { type: 'attach'; whiteboardId: string; duplicate?: boolean } | { type: 'signal'; data: unknown };
+export const newPage = (): Page => ({ id: crypto.randomUUID(), title: 'Untitled page', images: [], strokes: [] });

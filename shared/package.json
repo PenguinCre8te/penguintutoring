@@ -1,0 +1,1 @@
+{"name":"@penguin/shared","version":"1.0.0","type":"module","exports":"./index.ts","scripts":{"build":"tsc --noEmit","typecheck":"tsc --noEmit"}}
